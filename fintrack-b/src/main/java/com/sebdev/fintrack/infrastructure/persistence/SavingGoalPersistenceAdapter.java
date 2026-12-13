@@ -58,7 +58,7 @@ public class SavingGoalPersistenceAdapter implements SavingGoalRepositoryPort {
                 .targetAmount(savingGoalEntity.getTargetAmount())
                 .currentAmount(savingGoalEntity.getCurrentAmount())
                 .deadline(savingGoalEntity.getDeadline())
-                .periodicContribution(savingGoalEntity.getPeriodicAmount())
+                .periodicContribution(savingGoalEntity.getPeriodicContribution())
                 .active(savingGoalEntity.isActive())
                 .createdAt(savingGoalEntity.getCreatedAt())
                 .build();

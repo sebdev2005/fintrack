@@ -44,8 +44,8 @@ public class SavingGoalEntity {
 
     private LocalDate deadline;
 
-    @Column(name = "periodic_amount")
-    private BigDecimal periodicAmount;
+    @Column(name = "periodic_contribution")
+    private BigDecimal periodicContribution;
 
     @NotNull
     private boolean active;
