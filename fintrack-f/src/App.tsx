@@ -1,6 +1,9 @@
+import { Link, Navigate, Route, Routes } from 'react-router';
 import { Providers } from './app/providers';
-import SmokeTest from './app/SmokeTest';
-import { useAuth } from './features/auth';
+import AccountsPage from './app/routes/AccountsPage';
+import LoginPage from './app/routes/LoginPage';
+import NotFoundPage from './app/routes/NotFoundPage';
+import { RequireAuth, useAuth } from './features/auth';
 
 function SessionBanner() {
   const auth = useAuth();
@@ -21,7 +24,19 @@ export default function App() {
   return (
     <Providers>
       <SessionBanner />
-      <SmokeTest />
+      <nav style={{ textAlign: 'center' }}>
+        <Link to="/login">Login</Link> | <Link to="/accounts">Cuentas</Link>
+      </nav>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+
+        <Route element={<RequireAuth />}>
+          <Route path="/accounts" element={<AccountsPage />} />
+        </Route>
+
+        <Route path="/" element={<Navigate to="/accounts" replace />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
     </Providers>
   );
 }
