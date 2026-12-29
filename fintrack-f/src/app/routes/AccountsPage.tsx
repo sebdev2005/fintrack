@@ -1,10 +1,10 @@
-import { supabase } from '../../lib/supabase';
+import { signOut } from '../../features/auth';
 
 export default function AccountsPage() {
   return (
     <main style={{ textAlign: 'center' }}>
       <h1>Mis cuentas</h1>
-      <button onClick={() => supabase.auth.signOut()}>Salir</button>
+      <button onClick={() => signOut()}>Salir</button>
     </main>
   );
 }
