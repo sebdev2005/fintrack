@@ -1,6 +1,5 @@
 import { Navigate } from 'react-router';
-import { useAuth } from '../../features/auth';
-import SmokeTest from '../SmokeTest';
+import { LoginForm, useAuth } from '../../features/auth';
 
 export default function LoginPage() {
   const auth = useAuth();
@@ -12,7 +11,7 @@ export default function LoginPage() {
   return (
     <main>
       <h1 style={{ textAlign: 'center' }}>Iniciar sesión</h1>
-      <SmokeTest />
+      <LoginForm />
     </main>
   );
 }
