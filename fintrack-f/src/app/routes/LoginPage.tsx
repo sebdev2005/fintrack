@@ -1,5 +1,6 @@
-import { Navigate } from 'react-router';
-import { LoginForm, useAuth } from '../../features/auth';
+import { Link, Navigate } from 'react-router';
+import { GoogleButton, LoginForm, useAuth } from '../../features/auth';
+import { AccessLayout } from '../AccessLayout';
 
 export default function LoginPage() {
   const auth = useAuth();
@@ -9,9 +10,23 @@ export default function LoginPage() {
   }
 
   return (
-    <main>
-      <h1 style={{ textAlign: 'center' }}>Iniciar sesión</h1>
+    <AccessLayout
+      icon="lock"
+      title="Iniciar sesión"
+      description="Accede a FinTrack para consultar tus finanzas."
+    >
+      <GoogleButton />
+
+      <p className="my-5 flex items-center gap-3 text-sm text-muted before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line">
+        o con tu contraseña
+      </p>
+
       <LoginForm />
-    </main>
+            <p className="mt-4 text-center">
+        <Link to="/forgot-password" className="text-sm font-bold text-brand hover:underline">
+          ¿Olvidaste tu contraseña?
+        </Link>
+      </p>
+    </AccessLayout>
   );
 }
