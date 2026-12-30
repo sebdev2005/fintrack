@@ -70,3 +70,38 @@ function passwordErrorMessage(code: string | undefined): string {
       return 'No se pudo cambiar la contraseña. Pide un enlace nuevo';
   }
 }
+
+export async function signUp(name: string, email: string, password: string): Promise<boolean> {
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { name }, // tu trigger lo lee de aquí para llenar profile.name
+      emailRedirectTo: `${window.location.origin}/login`,
+    },
+  });
+
+  if (error) {
+    throw new Error(signUpErrorMessage(error.code));
+  }
+
+  return data.session === null;
+}
+
+function signUpErrorMessage(code: string | undefined): string {
+  switch (code) {
+    case 'user_already_exists':
+    case 'email_exists':
+      return 'Ese correo ya tiene una cuenta. Inicia sesión';
+    case 'weak_password':
+      return 'Esa contraseña es muy fácil de adivinar. Prueba con otra';
+    case 'email_address_invalid':
+      return 'Ese correo no se puede usar. Prueba con otro';
+    case 'signup_disabled':
+      return 'El registro está cerrado por ahora';
+    case 'over_email_send_rate_limit':
+      return 'Se enviaron demasiados correos. Espera un rato e inténtalo de nuevo';
+    default:
+      return 'No se pudo crear la cuenta. Inténtalo de nuevo';
+  }
+}
