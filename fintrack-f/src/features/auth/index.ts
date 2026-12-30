@@ -7,3 +7,4 @@ export type { AuthState } from './useAuth';
 export { GoogleButton } from './GoogleButton';
 export { ForgotPasswordForm } from './ForgotPasswordForm';
 export { ResetPasswordForm } from './ResetPasswordForm';
+export { RegisterForm } from './RegisterForm';
