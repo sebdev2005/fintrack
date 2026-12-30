@@ -6,7 +6,7 @@ export default function RegisterPage() {
   const auth = useAuth();
 
   if (auth.status === 'signedIn') {
-    return <Navigate to="/accounts" replace />;
+    return <Navigate to="/summary" replace />;
   }
 
   return (

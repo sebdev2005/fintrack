@@ -17,3 +17,9 @@ export function parseMoney(text: string): number | undefined {
   if (!/^-?(\d{1,3}(\.\d{3}){1,3}|\d{1,12})(,\d{1,4})?$/.test(value)) return undefined;
   return Number(value.replaceAll('.', '').replace(',', '.'));
 }
+
+// Para montos que el backend exige mayores que cero
+export function parsePositiveMoney(text: string): number | undefined {
+  const amount = parseMoney(text);
+  return amount !== undefined && amount > 0 ? amount : undefined;
+}

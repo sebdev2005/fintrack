@@ -6,7 +6,7 @@ export default function LoginPage() {
   const auth = useAuth();
 
   if (auth.status === 'signedIn') {
-    return <Navigate to="/accounts" replace />;
+    return <Navigate to="/summary" replace />;
   }
 
   return (
@@ -22,11 +22,13 @@ export default function LoginPage() {
       </p>
 
       <LoginForm />
+
       <p className="mt-4 text-center">
         <Link to="/forgot-password" className="text-sm font-bold text-brand hover:underline">
           ¿Olvidaste tu contraseña?
         </Link>
       </p>
+
       <p className="mt-5 border-t border-line pt-5 text-center text-sm text-muted">
         ¿No tienes cuenta?{' '}
         <Link to="/register" className="font-bold text-brand hover:underline">

@@ -27,7 +27,7 @@ export default function ResetPasswordPage() {
       {auth.status === 'loading' ? (
         <p className="text-sm text-muted">Cargando…</p>
       ) : (
-        <ResetPasswordForm onDone={() => navigate('/accounts', { replace: true })} />
+        <ResetPasswordForm onDone={() => navigate('/summary', { replace: true })} />
       )}
     </AccessLayout>
   );

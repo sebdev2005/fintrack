@@ -6,7 +6,11 @@ import { signOut, useAuth } from '../features/auth';
 
 // Cada pantalla nueva se agrega aquí
 const links: { to: string; label: string; icon: IconName }[] = [
+  { to: '/summary', label: 'Resumen', icon: 'home' },
+  { to: '/movements', label: 'Movimientos', icon: 'arrows' },
   { to: '/accounts', label: 'Cuentas', icon: 'wallet' },
+  { to: '/categories', label: 'Categorías', icon: 'tag' },
+  { to: '/saving-goals', label: 'Metas de ahorro', icon: 'target' },
 ];
 
 // Marco de las pantallas con sesión: menú, barra superior y la página en el <Outlet />

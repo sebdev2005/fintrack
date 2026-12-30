@@ -1,9 +1,9 @@
 import { useState, type FormEvent } from 'react';
 import { Button } from '../../components/Button';
 import { Dialog } from '../../components/Dialog';
+import { ErrorAlert } from '../../components/ErrorAlert';
 import { SelectField } from '../../components/SelectField';
 import { TextField } from '../../components/TextField';
-import { errorMessage } from '../../lib/errors';
 import { parseMoney } from '../../lib/money';
 import { RULES } from '../../lib/rules';
 import { focusField } from '../../lib/validation';
@@ -90,11 +90,7 @@ export function NewAccountDialog({ onClose }: { onClose: () => void }) {
           }}
         />
 
-        {createAccount.isError && (
-          <p role="alert" className="rounded-lg bg-danger-soft p-3 text-sm font-semibold text-danger">
-            {errorMessage(createAccount.error)}
-          </p>
-        )}
+        <ErrorAlert error={createAccount.error} />
 
         <div className="flex justify-end gap-2">
           <Button variant="secondary" onClick={onClose}>

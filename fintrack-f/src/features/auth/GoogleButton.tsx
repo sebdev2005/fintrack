@@ -1,8 +1,9 @@
 import { useState } from 'react';
+import { FcGoogle } from 'react-icons/fc';
 import { Button } from '../../components/Button';
 import { signInWithGoogle } from './authApi';
-import { FcGoogle } from 'react-icons/fc';
 
+// Si Google o Supabase rechazan el acceso, el motivo vuelve escrito en la dirección
 function returnedWithError(): boolean {
   const { search, hash } = window.location;
   return new URLSearchParams(search).has('error') || new URLSearchParams(hash.slice(1)).has('error');
@@ -29,7 +30,7 @@ export function GoogleButton() {
 
   return (
     <div className="grid gap-3">
-     <Button variant="secondary" className="min-h-12" disabled={redirecting} onClick={handleClick}>
+      <Button variant="secondary" className="min-h-12" disabled={redirecting} onClick={handleClick}>
         <FcGoogle size={20} aria-hidden="true" />
         {redirecting ? 'Abriendo Google…' : 'Continuar con Google'}
       </Button>

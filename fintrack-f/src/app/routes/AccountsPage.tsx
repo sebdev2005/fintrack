@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
+import { QueryStatus } from '../../components/QueryStatus';
 import {
   AccountCard,
   DeactivateAccountDialog,
@@ -8,7 +9,6 @@ import {
   useAccounts,
   type Account,
 } from '../../features/accounts';
-import { errorMessage } from '../../lib/errors';
 import { PageHeader } from '../PageHeader';
 
 export default function AccountsPage() {
@@ -29,20 +29,7 @@ export default function AccountsPage() {
         }
       />
 
-      {accounts.isPending && (
-        <p role="status" className="text-muted">
-          Cargando tus cuentas… La primera vez puede tardar unos segundos.
-        </p>
-      )}
-
-      {accounts.isError && (
-        <div role="alert" className="grid justify-items-start gap-3 rounded-panel bg-danger-soft p-5 text-danger">
-          <p className="text-sm font-semibold">{errorMessage(accounts.error)}</p>
-          <Button variant="secondary" onClick={() => accounts.refetch()}>
-            Reintentar
-          </Button>
-        </div>
-      )}
+      <QueryStatus query={accounts} loading="Cargando tus cuentas… La primera vez puede tardar unos segundos." />
 
       {accounts.data?.length === 0 && (
         <div className="rounded-panel border border-dashed border-line bg-white p-10 text-center">

@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { Button } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { formatMoney } from '../../lib/money';
@@ -38,9 +39,17 @@ export function AccountCard({ account, onDeactivate }: AccountCardProps) {
         {balance.isError && <span className="text-sm text-danger">No se pudo cargar</span>}
       </p>
 
-      <Button variant="secondary" onClick={onDeactivate} className="mt-auto self-start">
-        Desactivar
-      </Button>
+      <div className="mt-auto flex flex-wrap gap-2">
+        <Link
+          to={`/movements?account=${account.id}`}
+          className="inline-flex min-h-11 items-center rounded-control border border-line px-4 text-sm font-semibold hover:bg-brand-soft"
+        >
+          Movimientos
+        </Link>
+        <Button variant="secondary" onClick={onDeactivate}>
+          Desactivar
+        </Button>
+      </div>
     </article>
   );
 }

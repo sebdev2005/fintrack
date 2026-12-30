@@ -17,6 +17,10 @@
   --color-danger: #8a422b;
   --color-danger-soft: #fbede7;
 
+  /* Gráficas: se distinguen también con daltonismo */
+  --color-income: #1f7a55;
+  --color-expense: #cf7a1f;
+
   --radius-control: 9px;
   --radius-panel: 15px;
 }

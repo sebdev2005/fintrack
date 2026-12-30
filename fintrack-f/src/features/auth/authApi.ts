@@ -8,25 +8,7 @@ export async function signIn(email: string, password: string): Promise<void> {
   }
 }
 
-export async function signOut(): Promise<void> {
-  const { error } = await supabase.auth.signOut();
-
-  if (error) {
-    throw new Error('No se pudo cerrar la sesión');
-  }
-}
-
-function loginErrorMessage(code: string | undefined): string {
-  switch (code) {
-    case 'invalid_credentials':
-      return 'Correo o contraseña incorrectos';
-    case 'email_not_confirmed':
-      return 'Confirma tu correo antes de entrar';
-    default:
-      return 'No se pudo iniciar sesión. Inténtalo de nuevo';
-  }
-}
-
+// Envía a la persona a Google. Al terminar, Google la devuelve a /login ya con sesión
 export async function signInWithGoogle(): Promise<void> {
   const { error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
@@ -37,6 +19,7 @@ export async function signInWithGoogle(): Promise<void> {
     throw new Error('No se pudo abrir el acceso con Google');
   }
 }
+
 // Supabase envía un correo con un enlace que abre /reset-password
 export async function requestPasswordReset(email: string): Promise<void> {
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
@@ -60,6 +43,25 @@ export async function updatePassword(password: string): Promise<void> {
   }
 }
 
+export async function signOut(): Promise<void> {
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    throw new Error('No se pudo cerrar la sesión');
+  }
+}
+
+function loginErrorMessage(code: string | undefined): string {
+  switch (code) {
+    case 'invalid_credentials':
+      return 'Correo o contraseña incorrectos';
+    case 'email_not_confirmed':
+      return 'Confirma tu correo antes de entrar';
+    default:
+      return 'No se pudo iniciar sesión. Inténtalo de nuevo';
+  }
+}
+
 function passwordErrorMessage(code: string | undefined): string {
   switch (code) {
     case 'same_password':
@@ -71,6 +73,7 @@ function passwordErrorMessage(code: string | undefined): string {
   }
 }
 
+// Devuelve true si falta confirmar el correo, y false si la persona ya quedó con sesión
 export async function signUp(name: string, email: string, password: string): Promise<boolean> {
   const { data, error } = await supabase.auth.signUp({
     email,

@@ -1,6 +1,6 @@
 import { Button } from '../../components/Button';
 import { Dialog } from '../../components/Dialog';
-import { errorMessage } from '../../lib/errors';
+import { ErrorAlert } from '../../components/ErrorAlert';
 import { useDeactivateAccount } from './accountsApi';
 import type { Account } from './types';
 
@@ -19,20 +19,15 @@ export function DeactivateAccountDialog({ account, onClose }: DeactivateAccountD
         ahora no se puede reactivar.
       </p>
 
-      {deactivate.isError && (
-        <p role="alert" className="mt-4 rounded-lg bg-danger-soft p-3 text-sm font-semibold text-danger">
-          {errorMessage(deactivate.error)}
-        </p>
-      )}
+      <div className="mt-4">
+        <ErrorAlert error={deactivate.error} />
+      </div>
 
       <div className="mt-5 flex justify-end gap-2">
         <Button variant="secondary" onClick={onClose}>
           Cancelar
         </Button>
-        <Button
-          disabled={deactivate.isPending}
-          onClick={() => deactivate.mutate(account.id, { onSuccess: onClose })}
-        >
+        <Button disabled={deactivate.isPending} onClick={() => deactivate.mutate(account.id, { onSuccess: onClose })}>
           {deactivate.isPending ? 'Desactivando…' : 'Desactivar'}
         </Button>
       </div>

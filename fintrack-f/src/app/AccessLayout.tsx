@@ -8,6 +8,7 @@ interface AccessLayoutProps {
   children: ReactNode;
 }
 
+// Marco de las pantallas sin sesión: login y, después, registro y recuperación
 export function AccessLayout({ icon, title, description, children }: AccessLayoutProps) {
   return (
     <main className="grid min-h-dvh lg:grid-cols-[1.08fr_1fr]">
